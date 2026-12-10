@@ -15,9 +15,26 @@ public class CoursesController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? searchString, int? departmentId)
     {
-        var courses = _context.Courses.Include(c => c.Department);
+        var courses = _context.Courses
+            .Include(c => c.Department)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchString))
+        {
+            courses = courses.Where(c => c.Title.Contains(searchString));
+        }
+
+        if (departmentId.HasValue)
+        {
+            courses = courses.Where(c => c.DepartmentId == departmentId.Value);
+        }
+
+        ViewBag.Departments = new SelectList(
+            await _context.Departments.ToListAsync(), "Id", "Name", departmentId);
+        ViewBag.SearchString = searchString;
+
         return View(await courses.ToListAsync());
     }
 

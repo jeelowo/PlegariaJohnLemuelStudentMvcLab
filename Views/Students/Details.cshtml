@@ -1,0 +1,39 @@
+@model StudentMvcLab.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<h1>@Model.Name</h1>
+
+<p><strong>Age:</strong> @Model.Age</p>
+<p><strong>Course:</strong> @Model.Course</p>
+
+<h3>Enrolled Courses</h3>
+
+@if (Model.Enrollments.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var enrollment in Model.Enrollments)
+            {
+                <tr>
+                    <td>@enrollment.Course.Title</td>
+                    <td>@enrollment.Course.Department.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No enrolled courses.</p>
+}
+
+<a asp-action="Index">Back to List</a>
