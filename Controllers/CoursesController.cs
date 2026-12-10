@@ -23,7 +23,8 @@ public class CoursesController : Controller
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {
-            courses = courses.Where(c => c.Title.Contains(searchString));
+            var search = searchString.ToLower();
+            courses = courses.Where(c => c.Title.ToLower().Contains(search));
         }
 
         if (departmentId.HasValue)
